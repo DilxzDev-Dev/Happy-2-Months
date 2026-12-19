@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#190d19">
+<title>Happy 2 Months Lilip 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:#180d19;
+ color:white;
+ font-family:Poppins,sans-serif;
+ text-align:center;
+ overflow-x:hidden;
+}
+
+#bgVideo{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ z-index:-3;
+}
+
+.overlay{
+ position:fixed;
+ inset:0;
+ background:rgba(25,8,24,.76);
+ z-index:-2;
+}
+
+.container{
+ width:100%;
+ max-width:680px;
+ margin:auto;
+ padding:30px 18px 60px;
+}
+
+h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(38px,10vw,62px);
+ margin:20px 0;
+ text-shadow:0 0 25px #ff85b9;
+ letter-spacing:1px;
+}
+
+h1 span{color:#ffb3d0;font-style:italic}
+
+h2{
+ font-family:'Playfair Display',serif;
+ color:#ffc4db;
+ margin-bottom:15px;
+ font-style:italic;
+ letter-spacing:1px;
+}
+
+p{
+ font-size:12.5px;
+ line-height:2;
+ color:#fff0f6;
+}
+
+.mini{
+ color:#ffc3db;
+ font-size:10px;
+ letter-spacing:4px;
+}
+
+.bear{
+ font-size:95px;
+ margin:25px;
+ animation:bounce 2s infinite;
+}
+
+.card,.slide{
+ border:1px solid #ffffff35;
+ background:#ffffff15;
+ backdrop-filter:blur(15px);
+ border-radius:25px;
+ padding:25px 20px;
+ box-shadow:0 10px 35px #0003;
+}
+
+.card{margin-top:25px}
+
+.slides-container{margin-top:25px}
+
+.slide{
+ display:none;
+ min-height:430px;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ animation:slideIn .5s;
+}
+
+.slide.active{display:flex}
+
+.slide-emoji{
+ font-size:75px;
+ margin-bottom:15px;
+ animation:bounce 2s infinite;
+}
+
+.slide-number{
+ margin-top:20px;
+ color:#ffc1d9;
+ font-size:11px;
+}
+
+button{
+ border:none;
+ border-radius:30px;
+ padding:13px 22px;
+ margin:8px 4px;
+ background:linear-gradient(135deg,#ff91bb,#e85b9a);
+ color:white;
+ font-family:inherit;
+ font-weight:600;
+ cursor:pointer;
+ transition:transform .15s;
+}
+button:active{transform:scale(.96)}
+
+.slide-controls{
+ display:flex;
+ justify-content:center;
+ gap:8px;
+ margin-top:15px;
+}
+
+.slide-dots{
+ display:flex;
+ justify-content:center;
+ gap:8px;
+ margin:15px;
+}
+
+.slide-dot{
+ width:9px;
+ height:9px;
+ padding:0;
+ border-radius:50%;
+ background:#ffffff55;
+ margin:0;
+}
+
+.slide-dot.active{background:#ff9fc5}
+
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+ width:100%;
+ margin-top:15px;
+}
+
+.gallery img{
+ width:100%;
+ height:155px;
+ object-fit:cover;
+ border-radius:15px;
+ border:2px solid #ffffff40;
+}
+
+.counter{
+ color:#ffc1d9;
+ font-size:19px;
+ font-weight:700;
+ margin:20px 0;
+}
+
+.heart{
+ position:fixed;
+ bottom:-30px;
+ z-index:-1;
+ pointer-events:none;
+ animation:fly linear forwards;
+}
+
+footer{
+ margin-top:35px;
+ color:#eac6d5;
+ font-size:11px;
+ line-height:2;
+}
+
+/* ===== INTRO ===== */
+#intro{
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:linear-gradient(145deg,#180b1c,#51213e,#170d20);
+ transition:opacity .8s,visibility .8s;
+}
+
+#intro.hide{
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+}
+
+.intro-box{
+ width:100%;
+ max-width:380px;
+ padding:35px 25px;
+ border:1px solid #ffb5d455;
+ background:#ffffff15;
+ backdrop-filter:blur(20px);
+ border-radius:28px;
+ box-shadow:0 0 40px #ff8fba33;
+}
+
+.intro-bear{
+ font-size:85px;
+ animation:bounce 2s infinite;
+}
+
+.intro-title{
+ font-family:'Playfair Display',serif;
+ font-size:30px;
+ color:#ffc0d8;
+ margin:15px 0;
+ font-style:italic;
+}
+
+#passwordInput{
+ width:100%;
+ padding:15px;
+ border-radius:15px;
+ border:1px solid #ffafd0;
+ background:#ffffff12;
+ color:white;
+ text-align:center;
+ font-size:20px;
+ letter-spacing:8px;
+ outline:none;
+}
+
+#passwordInput::placeholder{
+ color:#e9b9cc;
+ font-size:11px;
+ letter-spacing:2px;
+}
+
+#errorMsg{
+ color:#ff9fbd;
+ font-size:12px;
+ margin-top:12px;
+ min-height:20px;
+}
+
+/* ===== LOVE LETTER SECTION (BERKELAS) ===== */
+.love-letter{
+ background:linear-gradient(135deg, rgba(255,255,255,.1), rgba(255,180,220,.08));
+ border:1px solid rgba(255,190,225,.4);
+ border-radius:25px;
+ padding:40px 30px;
+ margin:30px auto;
+ position:relative;
+ box-shadow:0 15px 50px rgba(255,130,190,.2);
+ text-align:center;
+ backdrop-filter:blur(15px);
+ animation:fadeIn 2s ease;
+}
+
+.love-letter::before{
+ content:'❝';
+ position:absolute;
+ top:12px; left:20px;
+ font-size:68px;
+ color:rgba(255,190,225,.35);
+ font-family:Georgia,serif;
+ line-height:1;
+}
+
+.love-letter::after{
+ content:'❞';
+ position:absolute;
+ bottom:0; right:20px;
+ font-size:68px;
+ color:rgba(255,190,225,.35);
+ font-family:Georgia,serif;
+ line-height:1;
+}
+
+.love-letter .greeting{
+ font-family:'Playfair Display',serif;
+ font-size:1.7rem;
+ font-style:italic;
+ color:#ffc4db;
+ margin-bottom:22px;
+ letter-spacing:1px;
+}
+
+.love-letter p{
+ font-family:'Cormorant Garamond',serif;
+ font-size:1.12rem;
+ line-height:2.1;
+ color:#fff0f6;
+ margin-bottom:16px;
+ font-style:italic;
+ text-align:center;
+ letter-spacing:.3px;
+}
+
+.love-letter .divider{
+ width:90px;
+ height:1px;
+ background:linear-gradient(90deg,transparent,#ffc4db,transparent);
+ margin:26px auto;
+}
+
+.love-letter .signature{
+ font-family:'Playfair Display',serif;
+ font-size:1.15rem;
+ color:#ffb3d0;
+ letter-spacing:1.5px;
+ font-style:italic;
+ margin-top:10px;
+}
+
+/* ===== QUOTES (BERKELAS) ===== */
+.quotes-section{
+ margin:45px auto 10px;
+ max-width:640px;
+}
+
+.quotes-section h2{
+ font-family:'Playfair Display',serif;
+ font-size:1.4rem;
+ color:#ffc4db;
+ margin-bottom:26px;
+ letter-spacing:3px;
+ font-style:italic;
+ text-transform:uppercase;
+ font-weight:normal;
+}
+
+.quote-card{
+ background:rgba(255,255,255,.08);
+ border-left:3px solid #ffb3d0;
+ border-radius:14px;
+ padding:22px 26px;
+ margin:16px auto;
+ text-align:left;
+ font-family:'Cormorant Garamond',serif;
+ font-style:italic;
+ font-size:1.08rem;
+ line-height:1.9;
+ color:#fff0f6;
+ transition:transform .3s ease, background .3s ease;
+ backdrop-filter:blur(8px);
+ box-shadow:0 8px 28px rgba(255,120,180,.12);
+}
+
+.quote-card:hover{
+ transform:translateX(6px);
+ background:rgba(255,180,220,.15);
+}
+
+.quote-card span{
+ display:block;
+ margin-top:10px;
+ font-family:Poppins,sans-serif;
+ font-size:0.78rem;
+ color:#ffc4db;
+ font-style:normal;
+ letter-spacing:1.5px;
+ text-transform:uppercase;
+}
+
+@keyframes bounce{
+ 0%,100%{transform:translateY(0) rotate(-5deg)}
+ 50%{transform:translateY(-15px) rotate(5deg)}
+}
+
+@keyframes fly{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+@keyframes slideIn{
+ from{opacity:0;transform:translateX(25px)}
+ to{opacity:1;transform:translateX(0)}
+}
+
+@keyframes fadeIn{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+@media (max-width:520px){
+ .love-letter{padding:32px 20px}
+ .love-letter::before,.love-letter::after{font-size:48px}
+ .love-letter .greeting{font-size:1.4rem}
+ .love-letter p{font-size:1rem;line-height:2}
+ .quote-card{font-size:.98rem;padding:18px 20px}
+}
+</style>
+</head>
+
+<body>
+
+<video id="bgVideo" autoplay muted loop playsinline></video>
+<div class="overlay"></div>
+
+<audio id="music" loop preload="auto"></audio>
+
+<!-- PASSWORD INTRO -->
+<div id="intro">
+ <div class="intro-box">
+  <div class="intro-bear">🧸🤍</div>
+  <div class="intro-title">Hello, Lilip ♡</div>
+  <p style="margin:15px 0">
+   Someone has prepared a special surprise
+   just for you.
+   <br>
+   Unlock your little world. 💗
+  </p>
+  <input
+   type="password"
+   id="passwordInput"
+   placeholder="Enter Secret Password"
+   maxlength="6"
+   inputmode="numeric"
+  >
+  <button onclick="checkPassword()">
+   UNLOCK MY GIFT 🔐
+  </button>
+  <p id="errorMsg"></p>
+  <p style="font-size:10px;margin-top:15px">
+   Made with love by Dilxz 🤍
+  </p>
+ </div>
+</div>
+
+<!-- MAIN WEBSITE -->
+<div class="container">
+
+<div class="mini">A SPECIAL STORY FOR SOMEONE SPECIAL</div>
+<h1>Our <span>Love Story</span></h1>
+<p>A little journey made especially for Lilip 🤍</p>
+
+<div class="bear">🧸🤍</div>
+<p>20 OCTOBER 2026 — 20 DECEMBER 2026</p>
+
+<div class="slides-container">
+
+<section class="slide active">
+ <div class="slide-emoji">🧸🤍</div>
+ <h2>Hello, My Lilip!</h2>
+ <p>
+ Welcome to our little world.
+ <br><br>
+ Aku punya sesuatu yang spesial untuk kamu.
+ Sebuah cerita kecil tentang dua orang
+ yang memulai perjalanan bersama.
+ <br><br>
+ Are you ready? 💗
+ </p>
+ <div class="slide-number">01 / 05</div>
+</section>
+
+<section class="slide">
+ <div class="slide-emoji">🌷</div>
+ <h2>Our Beginning</h2>
+ <p>
+ 20 Oktober 2026.
+ <br><br>
+ Hari ketika cerita kita dimulai.
+ Mungkin awalnya hanya hari biasa,
+ tetapi sejak saat itu ada seseorang
+ yang menjadi bagian istimewa dalam hidupku.
+ <br><br>
+ And that person is YOU, Lilip. 🤍
+ </p>
+ <div class="slide-number">02 / 05</div>
+</section>
+
+<section class="slide">
+ <div class="slide-emoji">📸</div>
+ <h2>Our Memories</h2>
+ <p>Setiap foto punya cerita. Setiap kenangan punya arti.</p>
+ <div class="gallery">
+  <img id="photo1" alt="Foto 1">
+  <img id="photo2" alt="Foto 2">
+  <img id="photo3" alt="Foto 3">
+  <img id="photo4" alt="Foto 4">
+ </div>
+ <div class="slide-number">03 / 05</div>
+</section>
+
+<section class="slide">
+ <div class="slide-emoji">💌</div>
+ <h2>A Message For You</h2>
+ <p>
+ Lilip, terima kasih sudah hadir
+ dalam cerita yang sedang kita bangun.
+ <br><br>
+ Aku tidak membutuhkan hubungan
+ yang selalu terlihat sempurna.
+ Aku hanya berharap kita selalu punya
+ keinginan untuk saling memperbaiki.
+ <br><br>
+ Karena bagiku, hubungan yang indah
+ bukan tentang siapa yang paling sempurna,
+ melainkan siapa yang mau terus belajar
+ untuk saling memahami.
+ <br><br>
+ You're my favorite chapter. 🤍
+ </p>
+ <div class="slide-number">04 / 05</div>
+</section>
+
+<section class="slide">
+ <div class="slide-emoji">🐻💗</div>
+ <h2>Happy 2 Months!</h2>
+ <p>
+ 20 Oktober — 20 Desember 2026.
+ <br><br>
+ Dua bulan sudah menjadi bagian
+ dari cerita kecil kita.
+ <br><br>
+ Semoga masih ada banyak halaman
+ indah yang bisa kita tulis bersama.
+ <br><br>
+ I choose you, again and again.
+ <br><br>
+ <b>With love, Dilxz. 🤍</b>
+ </p>
+ <button onclick="openGift()">Open Your Secret Gift 🎁</button>
+ <div id="surprise" style="display:none;margin-top:15px">
+  <p>
+   You're precious, Lilip.
+   <br>
+   STOPP BILANG DIRI AYY JLKK AYY SUDAH SEMPURNA BGTT DI MATAA AINGG!! 🤍
+   <br>
+   Thank you for being part of my story. 🧸🤍
+  </p>
+ </div>
+ <div class="slide-number">05 / 05</div>
+</section>
+
+</div>
+
+<div class="slide-controls">
+ <button onclick="changeSlide(-1)">← Previous</button>
+ <button onclick="changeSlide(1)">Next →</button>
+</div>
+
+<div class="slide-dots" id="slideDots"></div>
+
+<button id="musicBtn" onclick="toggleMusic()">
+ 🎵 Play Our Music
+</button>
+
+<div class="card">
+ <h2>Our Journey ⏳</h2>
+ <p>Counting every moment since 20 October 2026.</p>
+ <div class="counter" id="counter"></div>
+ <p>Every moment is a beautiful memory. 🤍</p>
+</div>
+
+<!-- ===== SURAT CINTA BERKELAS ===== -->
+<div class="love-letter">
+ <div class="greeting">Untuk Lilip 🤍</div>
+ <p>Ada hal-hal yang tidak cukup dijelaskan dengan kata, dan perasaanku padamu adalah salah satunya. Namun izinkan aku mencoba, lewat untaian kalimat kecil ini.</p>
+ <p>Dua bulan mungkin terdengar singkat bagi dunia, tetapi bagiku setiap hari bersamamu adalah anugerah yang tak pernah aku minta, namun selalu aku syukuri. Kamu datang seperti puisi yang tak pernah aku rencanakan — indah, tenang, dan membuatku ingin tinggal lebih lama di setiap baitnya.</p>
+ <p>Aku tidak tahu apa yang akan terjadi esok, namun aku tahu satu hal pasti: selama kamu masih mau menggenggam tanganku, aku akan berjalan pelan-pelan, menjaga langkahmu, dan memastikan kamu tidak pernah merasa sendirian di dunia yang kadang terasa terlalu ramai ini.</p>
+ <p>Terima kasih sudah menjadi rumah, menjadi alasan, dan menjadi bagian terbaik dari hari-hariku. Selamat dua bulan, sayang. Mari kita tulis lebih banyak bab bersama, dengan tinta yang sama, di halaman yang sama.</p>
+ <div class="divider"></div>
+ <div class="signature">— Dengan segenap hati, seseorang yang memilihmu setiap hari 🤍</div>
+</div>
+
+<!-- ===== QUOTES BERKELAS ===== -->
+<div class="quotes-section">
+ <h2>Kata-Kata Untukmu</h2>
+
+ <div class="quote-card">
+  "Kamu bukan sekadar seseorang yang aku cintai. Kamu adalah alasan aku percaya bahwa cinta yang tulus itu nyata, dan bahwa rumah tidak selalu berbentuk tempat — kadang berbentuk seseorang."
+  <span>— untuk Lilip 🤍</span>
+ </div>
+
+ <div class="quote-card">
+  "Di antara jutaan kemungkinan, aku bersyukur semesta memilih kita untuk bertemu. Dan di antara jutaan pilihan, aku selalu memilihmu — bahkan di hari-hari yang sulit, bahkan di versi diriku yang paling lelah."
+  <span>— dua bulan, dan selamanya</span>
+ </div>
+
+ <div class="quote-card">
+  "Cinta bukan tentang seberapa lama kita bersama, tapi tentang seberapa dalam kita saling menjaga. Dan aku janji, akan menjaga ini sebaik mungkin — pelan-pelan, dengan sabar, dan dengan seluruh ketulusan yang aku punya."
+  <span>— untukmu, selalu</span>
+ </div>
+
+ <div class="quote-card">
+  "Terima kasih sudah menjadi tempat pulang yang tidak pernah membuatku lelah. Dua bulan bersamamu terasa seperti pelukan yang tak ingin aku lepaskan, dan seperti lagu yang tak ingin aku hentikan."
+  <span>— dengan cinta</span>
+ </div>
+
+ <div class="quote-card">
+  "Aku tidak berjanji akan selalu benar, tapi aku berjanji akan selalu jujur. Aku tidak berjanji akan selalu kuat, tapi aku berjanji akan selalu berusaha. Karena bersamamu, aku belajar bahwa cinta adalah pilihan yang dirawat setiap hari."
+  <span>— janji kecil untukmu</span>
+ </div>
+</div>
+
+<footer>
+ MADE WITH LOVE BY DILXZ
+ <br>
+ Especially for Lilip 🧸🤍
+ <br>
+ 20.10.2026 — 20.12.2026
+ <br>
+ Forever a beautiful story.
+</footer>
+
+</div>
+
+<script>
+
+/* =================================
+   CONFIGURATION
+   GANTI LINK MEDIA DI SINI
+================================= */
+
+const CONFIG = {
+ password:"201026",
+
+ video:"https://files.catbox.moe/y7plnc.mp4",
+
+ music:"https://files.catbox.moe/lu6zyy.mp3",
+
+ photos:[
+  "https://files.catbox.moe/oxss02.jpg",
+  "https://files.catbox.moe/cbtwr4.webp",
+  "https://files.catbox.moe/1vstn6.webp",
+  "https://files.catbox.moe/34tynr.webp"
+ ],
+
+ startDate:"2026-10-20T00:00:00"
+};
+
+/* LOAD VIDEO */
+const bgVideo=document.getElementById("bgVideo");
+if(CONFIG.video.startsWith("https://") &&
+ !CONFIG.video.includes("YOUR-")){
+ bgVideo.src=CONFIG.video;
+ bgVideo.load();
+}
+
+/* LOAD MUSIC */
+const music=document.getElementById("music");
+const musicBtn=document.getElementById("musicBtn");
+if(CONFIG.music.startsWith("https://") &&
+ !CONFIG.music.includes("YOUR-")){
+ music.src=CONFIG.music;
+ music.load();
+}
+
+/* LOAD PHOTOS */
+CONFIG.photos.forEach((url,index)=>{
+ const img=document.getElementById("photo"+(index+1));
+ if(url.startsWith("https://") && !url.includes("YOUR-")){
+  img.src=url;
+ }else{
+  img.style.display="none";
+ }
+});
+
+/* PASSWORD + AUTO MUSIC */
+async function checkPassword(){
+ const input=document.getElementById("passwordInput");
+ const error=document.getElementById("errorMsg");
+
+ if(input.value===CONFIG.password){
+  error.style.color="#baffd5";
+  error.innerHTML="Access granted! Welcome Lilip 🤍";
+
+  if(music.src){
+   try{
+    await music.play();
+    musicBtn.innerHTML="⏸ Pause Music";
+   }catch(e){
+    musicBtn.innerHTML="🎵 Play Our Music";
+   }
+  }
+  bgVideo.play().catch(()=>{});
+
+  setTimeout(()=>{
+   document.getElementById("intro").classList.add("hide");
+  },700);
+
+ }else{
+  error.innerHTML="Password salah! Coba lagi yaa 🥺";
+  input.value="";
+  input.focus();
+ }
+}
+
+document.getElementById("passwordInput")
+.addEventListener("keydown",event=>{
+ if(event.key==="Enter")checkPassword();
+});
+
+/* MUSIC CONTROL */
+function toggleMusic(){
+ if(music.paused){
+  if(!music.src){
+   alert("Masukkan link musik terlebih dahulu!");
+   return;
+  }
+  music.play().then(()=>{
+   musicBtn.innerHTML="⏸ Pause Music";
+  }).catch(()=>{
+   alert("Musik gagal diputar. Periksa link musik.");
+  });
+ }else{
+  music.pause();
+  musicBtn.innerHTML="🎵 Play Our Music";
+ }
+}
+
+/* SLIDES */
+let currentSlide=0;
+const slides=document.querySelectorAll(".slide");
+const dotsContainer=document.getElementById("slideDots");
+
+function showSlide(index){
+ slides[currentSlide].classList.remove("active");
+ currentSlide=(index+slides.length)%slides.length;
+ slides[currentSlide].classList.add("active");
+ updateDots();
+}
+function changeSlide(direction){
+ showSlide(currentSlide+direction);
+}
+function updateDots(){
+ dotsContainer.innerHTML="";
+ slides.forEach((slide,index)=>{
+  const dot=document.createElement("button");
+  dot.className="slide-dot";
+  if(index===currentSlide){
+   dot.classList.add("active");
+  }
+  dot.onclick=()=>showSlide(index);
+  dotsContainer.appendChild(dot);
+ });
+}
+updateDots();
+
+/* GIFT */
+function openGift(){
+ const gift=document.getElementById("surprise");
+ gift.style.display=
+ gift.style.display==="block"?"none":"block";
+}
+
+/* COUNTER */
+function updateCounter(){
+ const start=new Date(CONFIG.startDate);
+ const now=new Date();
+ const diff=now-start;
+
+ if(diff<0){
+  document.getElementById("counter").innerHTML=
+  "Our story is about to begin 🤍 STOPP BILANG DIRI AYY JLKK AYY SUDAH SEMPURNA BGTT DI MATAA AINGG!! 🤍"
+  return;
+ }
+
+ const days=Math.floor(diff/86400000);
+ const hours=Math.floor(diff/3600000)%24;
+ const minutes=Math.floor(diff/60000)%60;
+ const seconds=Math.floor(diff/1000)%60;
+
+ document.getElementById("counter").innerHTML=
+ days+" Days<br>"+
+ hours+" Hours<br>"+
+ minutes+" Minutes "+
+ seconds+" Seconds";
+}
+updateCounter();
+setInterval(updateCounter,1000);
+
+/* FLOATING HEARTS */
+function createHeart(){
+ const heart=document.createElement("div");
+ const emojis=["🤍","💕","💗","✨","🌸","🧸","👻","😖","🍼","🫶"];
+ heart.className="heart";
+ heart.innerHTML=emojis[
+  Math.floor(Math.random()*emojis.length)
+ ];
+ heart.style.left=Math.random()*100+"vw";
+ heart.style.fontSize=(12+Math.random()*20)+"px";
+ heart.style.animationDuration=(5+Math.random()*5)+"s";
+ document.body.appendChild(heart);
+ setTimeout(()=>heart.remove(),10000);
+}
+setInterval(createHeart,600);
+
+</script>
+</body>
+</html>
